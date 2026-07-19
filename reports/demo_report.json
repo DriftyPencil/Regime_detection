@@ -1,0 +1,153 @@
+{
+  "data_source": "simulated cloud telemetry",
+  "features": [
+    "requests_per_second",
+    "error_rate",
+    "p95_latency_ms",
+    "egress_mb",
+    "auth_fail_rate",
+    "unique_source_ips",
+    "cpu_pct",
+    "payload_entropy"
+  ],
+  "hmm": {
+    "detector": "GaussianHMM",
+    "steps": 80,
+    "log_likelihood": -1371.8251400684226,
+    "mean_log_likelihood": -17.147814250855284,
+    "accuracy": 1.0,
+    "mean_particle_degeneracy": null,
+    "max_particle_degeneracy": null,
+    "resample_count": null,
+    "confusion": {
+      "normal": {
+        "normal": 53
+      },
+      "traffic_burst": {
+        "traffic_burst": 2
+      },
+      "credential_attack": {
+        "credential_attack": 25
+      }
+    }
+  },
+  "particle_filter": {
+    "detector": "ParticleFilter",
+    "steps": 80,
+    "log_likelihood": -1372.1015079431284,
+    "mean_log_likelihood": -17.151268849289103,
+    "accuracy": 1.0,
+    "mean_particle_degeneracy": 0.30764999999974074,
+    "max_particle_degeneracy": 0.9919999999925684,
+    "resample_count": 11,
+    "confusion": {
+      "normal": {
+        "normal": 53
+      },
+      "traffic_burst": {
+        "traffic_burst": 2
+      },
+      "credential_attack": {
+        "credential_attack": 25
+      }
+    }
+  },
+  "latest_agent_decisions": [
+    {
+      "step": 74,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 74,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "enable-step-up-auth-and-rate-limit-login",
+      "rationale": "Credential-attack posterior is dominant; protect auth paths before blocking broad traffic."
+    },
+    {
+      "step": 75,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 75,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "enable-step-up-auth-and-rate-limit-login",
+      "rationale": "Credential-attack posterior is dominant; protect auth paths before blocking broad traffic."
+    },
+    {
+      "step": 76,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 76,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "enable-step-up-auth-and-rate-limit-login",
+      "rationale": "Credential-attack posterior is dominant; protect auth paths before blocking broad traffic."
+    },
+    {
+      "step": 77,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 77,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "enable-step-up-auth-and-rate-limit-login",
+      "rationale": "Credential-attack posterior is dominant; protect auth paths before blocking broad traffic."
+    },
+    {
+      "step": 78,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 78,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "enable-step-up-auth-and-rate-limit-login",
+      "rationale": "Credential-attack posterior is dominant; protect auth paths before blocking broad traffic."
+    },
+    {
+      "step": 79,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 79,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "enable-step-up-auth-and-rate-limit-login",
+      "rationale": "Credential-attack posterior is dominant; protect auth paths before blocking broad traffic."
+    }
+  ]
+}

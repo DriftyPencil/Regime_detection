@@ -1,0 +1,172 @@
+{
+  "data_source": "simulated cloud telemetry",
+  "features": [
+    "requests_per_second",
+    "error_rate",
+    "p95_latency_ms",
+    "egress_mb",
+    "auth_fail_rate",
+    "unique_source_ips",
+    "cpu_pct",
+    "payload_entropy"
+  ],
+  "regimes": [
+    "normal",
+    "traffic_burst",
+    "service_degradation",
+    "credential_attack",
+    "data_exfiltration"
+  ],
+  "hmm": {
+    "detector": "GaussianHMM",
+    "steps": 240,
+    "log_likelihood": -4520.997960631056,
+    "mean_log_likelihood": -18.8374915026294,
+    "accuracy": 1.0,
+    "mean_particle_degeneracy": null,
+    "max_particle_degeneracy": null,
+    "resample_count": null,
+    "confusion": {
+      "normal": {
+        "normal": 29
+      },
+      "traffic_burst": {
+        "traffic_burst": 43
+      },
+      "service_degradation": {
+        "service_degradation": 106
+      },
+      "data_exfiltration": {
+        "data_exfiltration": 31
+      },
+      "credential_attack": {
+        "credential_attack": 31
+      }
+    }
+  },
+  "particle_filter": {
+    "detector": "ParticleFilter",
+    "steps": 240,
+    "log_likelihood": -4520.683776196424,
+    "mean_log_likelihood": -18.836182400818434,
+    "accuracy": 1.0,
+    "mean_particle_degeneracy": 0.3189166666666244,
+    "max_particle_degeneracy": 0.9949999999999996,
+    "resample_count": 38,
+    "confusion": {
+      "normal": {
+        "normal": 29
+      },
+      "traffic_burst": {
+        "traffic_burst": 43
+      },
+      "service_degradation": {
+        "service_degradation": 106
+      },
+      "data_exfiltration": {
+        "data_exfiltration": 31
+      },
+      "credential_attack": {
+        "credential_attack": 31
+      }
+    }
+  },
+  "latest_agent_decisions": [
+    {
+      "step": 234,
+      "agent": "response-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "scale-service-and-enable-circuit-breakers",
+      "rationale": "Latency, errors, and CPU suggest customer-impacting degradation."
+    },
+    {
+      "step": 235,
+      "agent": "triage-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 235,
+      "agent": "response-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "scale-service-and-enable-circuit-breakers",
+      "rationale": "Latency, errors, and CPU suggest customer-impacting degradation."
+    },
+    {
+      "step": 236,
+      "agent": "triage-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 236,
+      "agent": "response-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "scale-service-and-enable-circuit-breakers",
+      "rationale": "Latency, errors, and CPU suggest customer-impacting degradation."
+    },
+    {
+      "step": 237,
+      "agent": "triage-agent",
+      "severity": "medium",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 237,
+      "agent": "response-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "scale-service-and-enable-circuit-breakers",
+      "rationale": "Latency, errors, and CPU suggest customer-impacting degradation."
+    },
+    {
+      "step": 238,
+      "agent": "triage-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "open-or-update-incident",
+      "rationale": "Threat posterior and likelihood anomaly exceed triage threshold."
+    },
+    {
+      "step": 238,
+      "agent": "response-agent",
+      "severity": "high",
+      "confidence": 1.0,
+      "action": "scale-service-and-enable-circuit-breakers",
+      "rationale": "Latency, errors, and CPU suggest customer-impacting degradation."
+    },
+    {
+      "step": 239,
+      "agent": "triage-agent",
+      "severity": "critical",
+      "confidence": 0.85,
+      "action": "open-or-update-incident",
+      "rationale": "High threat posterior, but particle degeneracy is elevated; escalate with additional evidence capture."
+    },
+    {
+      "step": 239,
+      "agent": "response-agent",
+      "severity": "critical",
+      "confidence": 1.0,
+      "action": "quarantine-suspect-workload-and-throttle-egress",
+      "rationale": "Egress and entropy pattern matches exfiltration; preserve evidence while limiting data loss."
+    },
+    {
+      "step": 239,
+      "agent": "evidence-agent",
+      "severity": "medium",
+      "confidence": 0.99,
+      "action": "capture-flow-logs-auth-samples-and-workload-metadata",
+      "rationale": "Particle degeneracy indicates posterior collapse risk; gather independent signals before automation gets too aggressive."
+    }
+  ]
+}
