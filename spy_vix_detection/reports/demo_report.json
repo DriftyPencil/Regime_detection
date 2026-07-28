@@ -1,0 +1,222 @@
+{
+  "data_source": "simulated SPY/VIX market stream",
+  "features": [
+    "spy_return_pct",
+    "realized_vol_5d",
+    "realized_vol_20d",
+    "vix_level",
+    "vix_change",
+    "drawdown_20d"
+  ],
+  "regimes": [
+    "normal",
+    "panic"
+  ],
+  "training": {
+    "method": "unsupervised panic-pressure quantile calibration",
+    "panic_quantile": 0.82,
+    "panic_threshold": 3.1876886861949023,
+    "panic_share": 0.18121693121693122,
+    "transition_matrix": [
+      [
+        0.9533011272141707,
+        0.04669887278582931
+      ],
+      [
+        0.20714285714285716,
+        0.7928571428571428
+      ]
+    ],
+    "initial_probabilities": [
+      0.75,
+      0.25
+    ]
+  },
+  "hmm": {
+    "detector": "GaussianMarketHMM",
+    "steps": 756,
+    "log_likelihood": -12324.947631050722,
+    "mean_log_likelihood": -16.302840781813124,
+    "accuracy": 0.8981481481481481,
+    "regime_counts": {
+      "normal": 568,
+      "panic": 188
+    },
+    "confusion": {
+      "normal": {
+        "normal": 555,
+        "panic": 64
+      },
+      "panic": {
+        "normal": 13,
+        "panic": 124
+      }
+    }
+  },
+  "latest_estimates": [
+    {
+      "date": "2021-11-09",
+      "regime": "panic",
+      "normal_probability": 2.708029340063577e-17,
+      "panic_probability": 1.0,
+      "log_likelihood_increment": -19.91375688968373,
+      "risk_score": 0.92,
+      "anomaly_score": 19.91375688968373,
+      "raw_label": "panic"
+    },
+    {
+      "date": "2021-11-10",
+      "regime": "panic",
+      "normal_probability": 7.392449266377544e-12,
+      "panic_probability": 0.9999999999926068,
+      "log_likelihood_increment": -19.47423419388838,
+      "risk_score": 0.9199999999937897,
+      "anomaly_score": 19.47423419388838,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-11",
+      "regime": "panic",
+      "normal_probability": 8.759378246878872e-09,
+      "panic_probability": 0.999999991240621,
+      "log_likelihood_increment": -18.582569880133512,
+      "risk_score": 0.9199999926421216,
+      "anomaly_score": 18.582569880133512,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-12",
+      "regime": "panic",
+      "normal_probability": 6.68401645699223e-06,
+      "panic_probability": 0.9999933159835437,
+      "log_likelihood_increment": -19.263718710401708,
+      "risk_score": 0.9199943854261768,
+      "anomaly_score": 19.263718710401708,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-15",
+      "regime": "panic",
+      "normal_probability": 0.0001114877459316543,
+      "panic_probability": 0.9998885122540674,
+      "log_likelihood_increment": -20.054232186530534,
+      "risk_score": 0.9199063502934165,
+      "anomaly_score": 20.054232186530534,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-16",
+      "regime": "panic",
+      "normal_probability": 0.04358749596835418,
+      "panic_probability": 0.9564125040316445,
+      "log_likelihood_increment": -23.396396499700675,
+      "risk_score": 0.8833865033865813,
+      "anomaly_score": 23.396396499700675,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-17",
+      "regime": "normal",
+      "normal_probability": 0.5347036159738304,
+      "panic_probability": 0.46529638402616963,
+      "log_likelihood_increment": -21.65002706178122,
+      "risk_score": 0.4708489625819825,
+      "anomaly_score": 21.65002706178122,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-18",
+      "regime": "normal",
+      "normal_probability": 0.9970326215560333,
+      "panic_probability": 0.0029673784439667914,
+      "log_likelihood_increment": -17.361676020812872,
+      "risk_score": 0.08249259789293212,
+      "anomaly_score": 17.361676020812872,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-19",
+      "regime": "normal",
+      "normal_probability": 0.9999140420693668,
+      "panic_probability": 8.595793063385045e-05,
+      "log_likelihood_increment": -16.3179511959378,
+      "risk_score": 0.0800722046617325,
+      "anomaly_score": 16.3179511959378,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-22",
+      "regime": "normal",
+      "normal_probability": 0.9999711046593224,
+      "panic_probability": 2.8895340678240325e-05,
+      "log_likelihood_increment": -15.42313583614703,
+      "risk_score": 0.08002427208616977,
+      "anomaly_score": 15.42313583614703,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-23",
+      "regime": "normal",
+      "normal_probability": 0.9999717686810106,
+      "panic_probability": 2.82313189894406e-05,
+      "log_likelihood_increment": -15.560071747595924,
+      "risk_score": 0.08002371430795113,
+      "anomaly_score": 15.560071747595924,
+      "raw_label": "normal"
+    },
+    {
+      "date": "2021-11-24",
+      "regime": "normal",
+      "normal_probability": 0.999996453063812,
+      "panic_probability": 3.5469361879369755e-06,
+      "log_likelihood_increment": -14.828289374074489,
+      "risk_score": 0.08000297942639786,
+      "anomaly_score": 14.828289374074489,
+      "raw_label": "normal"
+    }
+  ],
+  "regime_specs": [
+    {
+      "name": "normal",
+      "means": [
+        0.13910774021376596,
+        14.46446519504179,
+        17.667566949987922,
+        19.18817360814786,
+        -0.2927120753421448,
+        3.4725007253154585
+      ],
+      "variances": [
+        1.0104536197909877,
+        48.48483858485355,
+        49.566859404675434,
+        26.196218536781014,
+        4.191111916044539,
+        17.258971977718737
+      ],
+      "risk_score": 0.08,
+      "description": "normal regime calibrated from 619 SPY/VIX observations."
+    },
+    {
+      "name": "panic",
+      "means": [
+        -1.371213451492456,
+        36.117032875133056,
+        30.773539589422626,
+        41.082216421542995,
+        1.3684047537543536,
+        12.662494524436388
+      ],
+      "variances": [
+        4.376395159654232,
+        125.16756086878716,
+        34.1484537558687,
+        51.952694255234675,
+        24.051335327380194,
+        39.604439584189976
+      ],
+      "risk_score": 0.92,
+      "description": "panic regime calibrated from 137 SPY/VIX observations."
+    }
+  ]
+}

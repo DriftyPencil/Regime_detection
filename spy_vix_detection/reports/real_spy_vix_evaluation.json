@@ -1,0 +1,1022 @@
+{
+  "data_source": "data/real_spy_vix.csv",
+  "download": null,
+  "features": [
+    "spy_return_pct",
+    "realized_vol_5d",
+    "realized_vol_20d",
+    "vix_level",
+    "vix_change",
+    "drawdown_20d"
+  ],
+  "regimes": [
+    "normal",
+    "panic"
+  ],
+  "training": {
+    "method": "unsupervised panic-pressure quantile calibration",
+    "panic_quantile": 0.85,
+    "panic_threshold": 2.7329677971926354,
+    "panic_share": 0.15013938669852647,
+    "transition_matrix": [
+      [
+        0.9293071161048689,
+        0.07069288389513109
+      ],
+      [
+        0.3973684210526316,
+        0.6026315789473684
+      ]
+    ],
+    "initial_probabilities": [
+      0.75,
+      0.25
+    ]
+  },
+  "hmm": {
+    "detector": "GaussianMarketHMM",
+    "steps": 2511,
+    "log_likelihood": -36863.91950443335,
+    "mean_log_likelihood": -14.6809715270543,
+    "accuracy": null,
+    "regime_counts": {
+      "normal": 2052,
+      "panic": 459
+    },
+    "confusion": {}
+  },
+  "evaluation_framework": {
+    "panic_probability_threshold": 0.5,
+    "total_days": 2511,
+    "known_event_days": 296,
+    "known_event_panic_recall": 0.6452702702702703,
+    "outside_event_false_positive_rate": 0.12099322799097066,
+    "all_day_panic_rate": 0.1827956989247312,
+    "mean_panic_probability_event_days": 0.641917276938798,
+    "mean_panic_probability_outside_events": 0.1213047247130469,
+    "event_windows": [
+      {
+        "name": "volmageddon",
+        "start_date": "2018-02-02",
+        "end_date": "2018-02-09",
+        "trading_days": 6,
+        "panic_days": 6,
+        "panic_coverage": 1.0,
+        "first_panic_date": "2018-02-02",
+        "trading_days_to_first_panic": 0,
+        "max_panic_probability": 1.0,
+        "mean_panic_probability": 0.9579377505151663,
+        "cumulative_return_pct": -7.173332199377757,
+        "max_drawdown_pct": 10.159526884265556,
+        "mean_vix": 29.143333333333334,
+        "description": "Sharp VIX spike and equity selloff in early February 2018."
+      },
+      {
+        "name": "q4_2018_selloff",
+        "start_date": "2018-10-03",
+        "end_date": "2018-12-24",
+        "trading_days": 57,
+        "panic_days": 31,
+        "panic_coverage": 0.543859649122807,
+        "first_panic_date": "2018-10-10",
+        "trading_days_to_first_panic": 5,
+        "max_panic_probability": 1.0,
+        "mean_panic_probability": 0.5536150951352653,
+        "cumulative_return_pct": -19.577345789021837,
+        "max_drawdown_pct": 15.742356748388207,
+        "mean_vix": 20.84561403508772,
+        "description": "Fourth-quarter 2018 equity drawdown and volatility expansion."
+      },
+      {
+        "name": "covid_crash",
+        "start_date": "2020-02-19",
+        "end_date": "2020-03-23",
+        "trading_days": 24,
+        "panic_days": 21,
+        "panic_coverage": 0.875,
+        "first_panic_date": "2020-02-24",
+        "trading_days_to_first_panic": 3,
+        "max_panic_probability": 1.0,
+        "mean_panic_probability": 0.8750070541259735,
+        "cumulative_return_pct": -33.61402134534417,
+        "max_drawdown_pct": 29.532655080253384,
+        "mean_vix": 46.42333333333334,
+        "description": "COVID-19 crash from S&P 500 peak to March 2020 low."
+      },
+      {
+        "name": "inflation_bear_2022",
+        "start_date": "2022-01-03",
+        "end_date": "2022-10-12",
+        "trading_days": 196,
+        "panic_days": 126,
+        "panic_coverage": 0.6428571428571429,
+        "first_panic_date": "2022-01-18",
+        "trading_days_to_first_panic": 10,
+        "max_panic_probability": 1.0,
+        "mean_panic_probability": 0.6380997413188021,
+        "cumulative_return_pct": -24.949750114347314,
+        "max_drawdown_pct": 12.767339511143657,
+        "mean_vix": 26.026020408163266,
+        "description": "2022 inflation, rates, and bear-market stress period."
+      },
+      {
+        "name": "regional_bank_stress",
+        "start_date": "2023-03-08",
+        "end_date": "2023-03-24",
+        "trading_days": 13,
+        "panic_days": 7,
+        "panic_coverage": 0.5384615384615384,
+        "first_panic_date": "2023-03-09",
+        "trading_days_to_first_panic": 1,
+        "max_panic_probability": 0.9996103916916717,
+        "mean_panic_probability": 0.5104698808134221,
+        "cumulative_return_pct": -0.38581466346575555,
+        "max_drawdown_pct": 7.03635837592825,
+        "mean_vix": 23.35,
+        "description": "US regional-bank stress around Silicon Valley Bank and related failures."
+      }
+    ],
+    "regime_behavior": [
+      {
+        "regime": "normal",
+        "days": 2052,
+        "share": 0.8172043010752689,
+        "mean_spy_return_pct": 0.13127826160756478,
+        "cumulative_return_pct": 1378.8205364050689,
+        "mean_realized_vol_5d": 10.443604469613051,
+        "mean_realized_vol_20d": 11.924446849897743,
+        "mean_vix": 16.2091081871345,
+        "mean_drawdown_20d": 0.9301830863232412,
+        "mean_anomaly_score": 13.249058293204092,
+        "mean_risk_score": 0.08869457630062211
+      },
+      {
+        "regime": "panic",
+        "days": 459,
+        "share": 0.1827956989247312,
+        "mean_spy_return_pct": -0.3192782429269064,
+        "cumulative_return_pct": -76.90345472950055,
+        "mean_realized_vol_5d": 29.86116234766196,
+        "mean_realized_vol_20d": 28.171854060299438,
+        "mean_vix": 29.242156862745098,
+        "mean_drawdown_20d": 6.26448068230662,
+        "mean_anomaly_score": 21.08246598426702,
+        "mean_risk_score": 0.8805764966672793
+      }
+    ],
+    "panic_episodes": [
+      {
+        "start_date": "2020-02-24",
+        "end_date": "2020-05-22",
+        "trading_days": 64,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -11.453823683619236,
+        "max_drawdown_pct": 29.532655080253384
+      },
+      {
+        "start_date": "2022-09-13",
+        "end_date": "2022-10-31",
+        "trading_days": 35,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -5.800637892570282,
+        "max_drawdown_pct": 12.767339511143657
+      },
+      {
+        "start_date": "2022-04-21",
+        "end_date": "2022-06-06",
+        "trading_days": 32,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -7.579858502730175,
+        "max_drawdown_pct": 11.925256767386568
+      },
+      {
+        "start_date": "2025-04-03",
+        "end_date": "2025-05-07",
+        "trading_days": 24,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -0.6998802673969684,
+        "max_drawdown_pct": 13.742913280188331
+      },
+      {
+        "start_date": "2022-06-09",
+        "end_date": "2022-07-12",
+        "trading_days": 22,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -7.215417771158306,
+        "max_drawdown_pct": 12.211443155319111
+      },
+      {
+        "start_date": "2020-06-11",
+        "end_date": "2020-07-09",
+        "trading_days": 20,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -1.1939914862670542,
+        "max_drawdown_pct": 7.124449710585665
+      },
+      {
+        "start_date": "2022-02-17",
+        "end_date": "2022-03-17",
+        "trading_days": 20,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -1.415415831472988,
+        "max_drawdown_pct": 9.079216424905942
+      },
+      {
+        "start_date": "2020-09-03",
+        "end_date": "2020-09-30",
+        "trading_days": 19,
+        "max_panic_probability": 0.9999999999999929,
+        "cumulative_return_pct": -6.08348879033972,
+        "max_drawdown_pct": 9.604450352431275
+      },
+      {
+        "start_date": "2018-12-14",
+        "end_date": "2019-01-09",
+        "trading_days": 17,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -2.4742128019196064,
+        "max_drawdown_pct": 15.742356748388207
+      },
+      {
+        "start_date": "2025-03-03",
+        "end_date": "2025-03-20",
+        "trading_days": 14,
+        "max_panic_probability": 0.9999999999987708,
+        "cumulative_return_pct": -4.89730455957681,
+        "max_drawdown_pct": 10.133704418023637
+      },
+      {
+        "start_date": "2022-01-18",
+        "end_date": "2022-02-01",
+        "trading_days": 11,
+        "max_panic_probability": 0.9999999733679491,
+        "cumulative_return_pct": -2.494397203427068,
+        "max_drawdown_pct": 9.799731474223195
+      },
+      {
+        "start_date": "2022-08-26",
+        "end_date": "2022-09-09",
+        "trading_days": 10,
+        "max_panic_probability": 0.9999999976122247,
+        "cumulative_return_pct": -3.1378003010154365,
+        "max_drawdown_pct": 9.221638948248625
+      },
+      {
+        "start_date": "2022-12-15",
+        "end_date": "2022-12-29",
+        "trading_days": 10,
+        "max_panic_probability": 0.9988594222157148,
+        "cumulative_return_pct": -3.65527667370823,
+        "max_drawdown_pct": 7.276519505601573
+      },
+      {
+        "start_date": "2018-02-02",
+        "end_date": "2018-02-14",
+        "trading_days": 9,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -4.371044443971995,
+        "max_drawdown_pct": 10.159526884265556
+      },
+      {
+        "start_date": "2018-03-22",
+        "end_date": "2018-04-04",
+        "trading_days": 9,
+        "max_panic_probability": 0.9999999993666613,
+        "cumulative_return_pct": -2.479415029148968,
+        "max_drawdown_pct": 7.345589739356989
+      },
+      {
+        "start_date": "2020-10-26",
+        "end_date": "2020-11-05",
+        "trading_days": 9,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": 1.3002865478344505,
+        "max_drawdown_pct": 7.477180254766251
+      },
+      {
+        "start_date": "2018-10-24",
+        "end_date": "2018-11-02",
+        "trading_days": 8,
+        "max_panic_probability": 0.9999999999992575,
+        "cumulative_return_pct": -0.643268665919905,
+        "max_drawdown_pct": 9.716596422504118
+      },
+      {
+        "start_date": "2021-11-26",
+        "end_date": "2021-12-07",
+        "trading_days": 8,
+        "max_panic_probability": 0.999999999999929,
+        "cumulative_return_pct": -0.31288153041821865,
+        "max_drawdown_pct": 4.070536120428352
+      },
+      {
+        "start_date": "2023-03-09",
+        "end_date": "2023-03-17",
+        "trading_days": 7,
+        "max_panic_probability": 0.9996103916916717,
+        "cumulative_return_pct": -1.888021322591893,
+        "max_drawdown_pct": 7.03635837592825
+      },
+      {
+        "start_date": "2024-08-02",
+        "end_date": "2024-08-12",
+        "trading_days": 7,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -1.8780247783971138,
+        "max_drawdown_pct": 8.485142574816486
+      },
+      {
+        "start_date": "2022-11-09",
+        "end_date": "2022-11-16",
+        "trading_days": 6,
+        "max_panic_probability": 0.9999999999999858,
+        "cumulative_return_pct": 3.413695008764117,
+        "max_drawdown_pct": 3.9089375708140808
+      },
+      {
+        "start_date": "2018-10-10",
+        "end_date": "2018-10-16",
+        "trading_days": 5,
+        "max_panic_probability": 0.9999999997774971,
+        "cumulative_return_pct": -2.4448502607331224,
+        "max_drawdown_pct": 6.905399641729936
+      },
+      {
+        "start_date": "2018-12-04",
+        "end_date": "2018-12-11",
+        "trading_days": 5,
+        "max_panic_probability": 0.9999999607490978,
+        "cumulative_return_pct": -5.5042879618115155,
+        "max_drawdown_pct": 6.190257336568299
+      },
+      {
+        "start_date": "2019-08-14",
+        "end_date": "2019-08-20",
+        "trading_days": 5,
+        "max_panic_probability": 0.9999999974208826,
+        "cumulative_return_pct": -0.881995133819935,
+        "max_drawdown_pct": 6.122556892916401
+      },
+      {
+        "start_date": "2021-01-27",
+        "end_date": "2021-02-02",
+        "trading_days": 5,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -0.6055143105033745,
+        "max_drawdown_pct": 3.6603585657370608
+      },
+      {
+        "start_date": "2021-03-01",
+        "end_date": "2021-03-05",
+        "trading_days": 5,
+        "max_panic_probability": 0.9967524703799067,
+        "cumulative_return_pct": 0.8078926308332068,
+        "max_drawdown_pct": 4.227882780196353
+      },
+      {
+        "start_date": "2026-03-26",
+        "end_date": "2026-04-01",
+        "trading_days": 5,
+        "max_panic_probability": 0.9999999773846897,
+        "cumulative_return_pct": -0.2515208058374796,
+        "max_drawdown_pct": 7.653832156634394
+      },
+      {
+        "start_date": "2018-11-20",
+        "end_date": "2018-11-26",
+        "trading_days": 4,
+        "max_panic_probability": 0.9992717667586142,
+        "cumulative_return_pct": -0.6422049035020194,
+        "max_drawdown_pct": 6.444104069455449
+      },
+      {
+        "start_date": "2022-02-10",
+        "end_date": "2022-02-15",
+        "trading_days": 4,
+        "max_panic_probability": 0.9999962609727808,
+        "cumulative_return_pct": -2.531184736591996,
+        "max_drawdown_pct": 5.237354836634248
+      },
+      {
+        "start_date": "2018-04-06",
+        "end_date": "2018-04-10",
+        "trading_days": 3,
+        "max_panic_probability": 0.9999964434403247,
+        "cumulative_return_pct": -0.22419672229652132,
+        "max_drawdown_pct": 6.534915684874249
+      },
+      {
+        "start_date": "2022-02-03",
+        "end_date": "2022-02-07",
+        "trading_days": 3,
+        "max_panic_probability": 0.9999490221694084,
+        "cumulative_return_pct": -2.299003351215201,
+        "max_drawdown_pct": 5.266431813132772
+      },
+      {
+        "start_date": "2022-11-02",
+        "end_date": "2022-11-04",
+        "trading_days": 3,
+        "max_panic_probability": 0.9998919124979992,
+        "cumulative_return_pct": -2.218562796607959,
+        "max_drawdown_pct": 4.64412236674135
+      },
+      {
+        "start_date": "2024-12-18",
+        "end_date": "2024-12-20",
+        "trading_days": 3,
+        "max_panic_probability": 1.0,
+        "cumulative_return_pct": -1.9793045659858843,
+        "max_drawdown_pct": 3.664697952635934
+      },
+      {
+        "start_date": "2026-03-20",
+        "end_date": "2026-03-24",
+        "trading_days": 3,
+        "max_panic_probability": 0.9975147363494201,
+        "cumulative_return_pct": -0.7586479355906062,
+        "max_drawdown_pct": 6.329423722274138
+      },
+      {
+        "start_date": "2018-02-21",
+        "end_date": "2018-02-22",
+        "trading_days": 2,
+        "max_panic_probability": 0.7288559822303031,
+        "cumulative_return_pct": -0.45282852157010334,
+        "max_drawdown_pct": 5.9710324518686875
+      },
+      {
+        "start_date": "2018-02-28",
+        "end_date": "2018-03-01",
+        "trading_days": 2,
+        "max_panic_probability": 0.999090250392614,
+        "cumulative_return_pct": -2.4272304575334913,
+        "max_drawdown_pct": 5.113785356380979
+      },
+      {
+        "start_date": "2019-08-05",
+        "end_date": "2019-08-06",
+        "trading_days": 2,
+        "max_panic_probability": 0.9999999997785878,
+        "cumulative_return_pct": -1.7148411520949591,
+        "max_drawdown_pct": 5.985736286543341
+      },
+      {
+        "start_date": "2020-07-13",
+        "end_date": "2020-07-14",
+        "trading_days": 2,
+        "max_panic_probability": 0.9991904364034716,
+        "cumulative_return_pct": 0.391831813729171,
+        "max_drawdown_pct": 0.9362519779971418
+      },
+      {
+        "start_date": "2021-05-12",
+        "end_date": "2021-05-13",
+        "trading_days": 2,
+        "max_panic_probability": 0.9999946273018364,
+        "cumulative_return_pct": -0.9537342549553407,
+        "max_drawdown_pct": 4.00604829183009
+      },
+      {
+        "start_date": "2022-12-05",
+        "end_date": "2022-12-06",
+        "trading_days": 2,
+        "max_panic_probability": 0.9984234286701212,
+        "cumulative_return_pct": -3.2035759019574006,
+        "max_drawdown_pct": 3.40309452441233
+      },
+      {
+        "start_date": "2016-09-09",
+        "end_date": "2016-09-09",
+        "trading_days": 1,
+        "max_panic_probability": 0.9943783379879254,
+        "cumulative_return_pct": -2.4522073992573334,
+        "max_drawdown_pct": 2.84638038490515
+      },
+      {
+        "start_date": "2017-05-17",
+        "end_date": "2017-05-17",
+        "trading_days": 1,
+        "max_panic_probability": 0.6471311441360511,
+        "cumulative_return_pct": -1.817825856948263,
+        "max_drawdown_pct": 1.885260914449364
+      },
+      {
+        "start_date": "2018-10-18",
+        "end_date": "2018-10-18",
+        "trading_days": 1,
+        "max_panic_probability": 0.9632792944195648,
+        "cumulative_return_pct": -1.4391946490294405,
+        "max_drawdown_pct": 5.491744804022291
+      },
+      {
+        "start_date": "2018-11-12",
+        "end_date": "2018-11-12",
+        "trading_days": 1,
+        "max_panic_probability": 0.9510606684821937,
+        "cumulative_return_pct": -1.9701475363267495,
+        "max_drawdown_pct": 3.115615749016489
+      },
+      {
+        "start_date": "2019-01-22",
+        "end_date": "2019-01-22",
+        "trading_days": 1,
+        "max_panic_probability": 0.5033372722909896,
+        "cumulative_return_pct": -1.4157284018107563,
+        "max_drawdown_pct": 1.4157284018107523
+      },
+      {
+        "start_date": "2019-05-13",
+        "end_date": "2019-05-13",
+        "trading_days": 1,
+        "max_panic_probability": 0.9987085711711088,
+        "cumulative_return_pct": -2.4130630943291487,
+        "max_drawdown_pct": 4.547445032469628
+      },
+      {
+        "start_date": "2019-08-12",
+        "end_date": "2019-08-12",
+        "trading_days": 1,
+        "max_panic_probability": 0.7763632740606956,
+        "cumulative_return_pct": -1.1957583129186489,
+        "max_drawdown_pct": 4.696516031805838
+      },
+      {
+        "start_date": "2019-08-23",
+        "end_date": "2019-08-23",
+        "trading_days": 1,
+        "max_panic_probability": 0.99995757604457,
+        "cumulative_return_pct": -2.5946389777450785,
+        "max_drawdown_pct": 5.755105148346382
+      },
+      {
+        "start_date": "2020-10-06",
+        "end_date": "2020-10-06",
+        "trading_days": 1,
+        "max_panic_probability": 0.624277564563523,
+        "cumulative_return_pct": -1.3988024514247743,
+        "max_drawdown_pct": 1.3988024514247746
+      },
+      {
+        "start_date": "2020-10-19",
+        "end_date": "2020-10-19",
+        "trading_days": 1,
+        "max_panic_probability": 0.5872633219275157,
+        "cumulative_return_pct": -1.6329822808936134,
+        "max_drawdown_pct": 3.0360305810051362
+      },
+      {
+        "start_date": "2021-01-04",
+        "end_date": "2021-01-04",
+        "trading_days": 1,
+        "max_panic_probability": 0.7707472304820058,
+        "cumulative_return_pct": -1.475478359029514,
+        "max_drawdown_pct": 1.4754783590295195
+      },
+      {
+        "start_date": "2021-02-25",
+        "end_date": "2021-02-25",
+        "trading_days": 1,
+        "max_panic_probability": 0.9999999983316208,
+        "cumulative_return_pct": -2.4478846903396523,
+        "max_drawdown_pct": 2.6809290363243083
+      },
+      {
+        "start_date": "2021-09-20",
+        "end_date": "2021-09-20",
+        "trading_days": 1,
+        "max_panic_probability": 0.9959787533847682,
+        "cumulative_return_pct": -1.6977254629493954,
+        "max_drawdown_pct": 3.9502308819801906
+      },
+      {
+        "start_date": "2021-09-28",
+        "end_date": "2021-09-28",
+        "trading_days": 1,
+        "max_panic_probability": 0.9965470883510944,
+        "cumulative_return_pct": -2.0364114325326033,
+        "max_drawdown_pct": 4.062641201688352
+      },
+      {
+        "start_date": "2022-04-11",
+        "end_date": "2022-04-11",
+        "trading_days": 1,
+        "max_panic_probability": 0.9315479563743148,
+        "cumulative_return_pct": -1.6877289295676778,
+        "max_drawdown_pct": 4.729898955004763
+      },
+      {
+        "start_date": "2022-08-22",
+        "end_date": "2022-08-22",
+        "trading_days": 1,
+        "max_panic_probability": 0.9554007496487027,
+        "cumulative_return_pct": -2.1400124867564707,
+        "max_drawdown_pct": 3.8839078323887404
+      },
+      {
+        "start_date": "2022-11-30",
+        "end_date": "2022-11-30",
+        "trading_days": 1,
+        "max_panic_probability": 0.9074048179810223,
+        "cumulative_return_pct": 3.0947814727501077,
+        "max_drawdown_pct": 0.0
+      },
+      {
+        "start_date": "2023-02-21",
+        "end_date": "2023-02-21",
+        "trading_days": 1,
+        "max_panic_probability": 0.828095701960429,
+        "cumulative_return_pct": -2.0041234687148357,
+        "max_drawdown_pct": 4.364365418110133
+      },
+      {
+        "start_date": "2023-10-03",
+        "end_date": "2023-10-03",
+        "trading_days": 1,
+        "max_panic_probability": 0.5036210425824276,
+        "cumulative_return_pct": -1.374408577578079,
+        "max_drawdown_pct": 6.118621118288174
+      },
+      {
+        "start_date": "2024-07-24",
+        "end_date": "2024-07-24",
+        "trading_days": 1,
+        "max_panic_probability": 0.9218580068799558,
+        "cumulative_return_pct": -2.3149031452155744,
+        "max_drawdown_pct": 4.236130717108973
+      },
+      {
+        "start_date": "2024-09-03",
+        "end_date": "2024-09-03",
+        "trading_days": 1,
+        "max_panic_probability": 0.9985828111909287,
+        "cumulative_return_pct": -2.1151122441753323,
+        "max_drawdown_pct": 2.11511224417533
+      },
+      {
+        "start_date": "2024-09-06",
+        "end_date": "2024-09-06",
+        "trading_days": 1,
+        "max_panic_probability": 0.5724085066952576,
+        "cumulative_return_pct": -1.726020776209658,
+        "max_drawdown_pct": 4.248636782097578
+      },
+      {
+        "start_date": "2025-03-28",
+        "end_date": "2025-03-28",
+        "trading_days": 1,
+        "max_panic_probability": 0.9830747971675892,
+        "cumulative_return_pct": -1.9737200328104554,
+        "max_drawdown_pct": 4.594749834180108
+      },
+      {
+        "start_date": "2025-05-12",
+        "end_date": "2025-05-12",
+        "trading_days": 1,
+        "max_panic_probability": 0.7746441798827178,
+        "cumulative_return_pct": 3.255882160670387,
+        "max_drawdown_pct": 0.0
+      },
+      {
+        "start_date": "2025-10-10",
+        "end_date": "2025-10-10",
+        "trading_days": 1,
+        "max_panic_probability": 0.9998681746127451,
+        "cumulative_return_pct": -2.7111658161485086,
+        "max_drawdown_pct": 2.9792469927684304
+      },
+      {
+        "start_date": "2025-10-16",
+        "end_date": "2025-10-16",
+        "trading_days": 1,
+        "max_panic_probability": 0.9115237156596202,
+        "cumulative_return_pct": -0.6294352022017558,
+        "max_drawdown_pct": 1.845649508715205
+      },
+      {
+        "start_date": "2025-11-20",
+        "end_date": "2025-11-20",
+        "trading_days": 1,
+        "max_panic_probability": 0.9044534226243179,
+        "cumulative_return_pct": -1.556722511953934,
+        "max_drawdown_pct": 5.110080120274741
+      },
+      {
+        "start_date": "2026-01-20",
+        "end_date": "2026-01-20",
+        "trading_days": 1,
+        "max_panic_probability": 0.7303256053082912,
+        "cumulative_return_pct": -2.0626771431165203,
+        "max_drawdown_pct": 2.58568179244892
+      },
+      {
+        "start_date": "2026-03-06",
+        "end_date": "2026-03-06",
+        "trading_days": 1,
+        "max_panic_probability": 0.9997574324986879,
+        "cumulative_return_pct": -1.3276804314631963,
+        "max_drawdown_pct": 3.2276498172242682
+      },
+      {
+        "start_date": "2026-03-12",
+        "end_date": "2026-03-12",
+        "trading_days": 1,
+        "max_panic_probability": 0.8044852005840092,
+        "cumulative_return_pct": -1.5227722187786008,
+        "max_drawdown_pct": 3.9375882685754546
+      },
+      {
+        "start_date": "2026-03-18",
+        "end_date": "2026-03-18",
+        "trading_days": 1,
+        "max_panic_probability": 0.6261708588254106,
+        "cumulative_return_pct": -1.3607619909798752,
+        "max_drawdown_pct": 4.627468820767827
+      },
+      {
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "trading_days": 1,
+        "max_panic_probability": 0.9999891933882518,
+        "cumulative_return_pct": -2.6445385275654654,
+        "max_drawdown_pct": 2.9703881058322312
+      },
+      {
+        "start_date": "2026-06-10",
+        "end_date": "2026-06-10",
+        "trading_days": 1,
+        "max_panic_probability": 0.559634302760566,
+        "cumulative_return_pct": -1.6199495034961653,
+        "max_drawdown_pct": 4.504598030429263
+      }
+    ],
+    "top_anomaly_days": [
+      {
+        "date": "2020-03-16",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 99.74477056115893,
+        "spy_return_pct": -12.765214115647325,
+        "vix_level": 82.69,
+        "vix_change": 24.86,
+        "drawdown_20d": 29.532655080253384
+      },
+      {
+        "date": "2020-03-12",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 66.98525681473524,
+        "spy_return_pct": -9.994485184600743,
+        "vix_level": 75.47,
+        "vix_change": 21.57,
+        "drawdown_20d": 26.74157967012685
+      },
+      {
+        "date": "2020-03-17",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 66.62700326775666,
+        "spy_return_pct": 5.82262866907417,
+        "vix_level": 75.91,
+        "vix_change": -6.780000000000001,
+        "drawdown_20d": 25.307797941615107
+      },
+      {
+        "date": "2020-03-18",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 64.98867749925309,
+        "spy_return_pct": -5.322233622142454,
+        "vix_level": 76.45,
+        "vix_change": 0.5400000000000063,
+        "drawdown_20d": 28.907901328993283
+      },
+      {
+        "date": "2020-03-13",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 64.14036020924407,
+        "spy_return_pct": 8.88083564407466,
+        "vix_level": 57.83,
+        "vix_change": -17.64,
+        "drawdown_20d": 19.937982664678177
+      },
+      {
+        "date": "2020-03-19",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 57.25544935215104,
+        "spy_return_pct": 0.46968462774209585,
+        "vix_level": 72.0,
+        "vix_change": -4.450000000000003,
+        "drawdown_20d": 27.813946520859865
+      },
+      {
+        "date": "2020-03-20",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 51.27435376038292,
+        "spy_return_pct": -4.43276347431585,
+        "vix_level": 66.04,
+        "vix_change": -5.959999999999994,
+        "drawdown_20d": 28.549330572338175
+      },
+      {
+        "date": "2020-03-24",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 50.84467283333547,
+        "spy_return_pct": 8.96831569482165,
+        "vix_level": 61.67,
+        "vix_change": 0.0799999999999983,
+        "drawdown_20d": 21.813540694925436
+      },
+      {
+        "date": "2025-04-09",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 49.13138658772847,
+        "spy_return_pct": 9.089490164871481,
+        "vix_level": 33.62,
+        "vix_change": -18.71,
+        "drawdown_20d": 5.53521504678317
+      },
+      {
+        "date": "2020-03-26",
+        "regime": "panic",
+        "panic_probability": 1.0,
+        "anomaly_score": 42.759919349749424,
+        "spy_return_pct": 6.054382875166776,
+        "vix_level": 61.0,
+        "vix_change": -2.950000000000003,
+        "drawdown_20d": 15.975425862267253
+      }
+    ]
+  },
+  "latest_estimates": [
+    {
+      "date": "2026-07-09",
+      "regime": "normal",
+      "normal_probability": 0.9999900399168354,
+      "panic_probability": 9.960083164769086e-06,
+      "log_likelihood_increment": -11.859241989619944,
+      "risk_score": 0.08000836646985843,
+      "anomaly_score": 11.859241989619944,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-10",
+      "regime": "normal",
+      "normal_probability": 0.9999932535977083,
+      "panic_probability": 6.746402292592657e-06,
+      "log_likelihood_increment": -11.513761248981048,
+      "risk_score": 0.08000566697792585,
+      "anomaly_score": 11.513761248981048,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-13",
+      "regime": "normal",
+      "normal_probability": 0.9998453788617888,
+      "panic_probability": 0.00015462113821117397,
+      "log_likelihood_increment": -13.71917668859197,
+      "risk_score": 0.08012988175609739,
+      "anomaly_score": 13.71917668859197,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-14",
+      "regime": "normal",
+      "normal_probability": 0.9999929463165719,
+      "panic_probability": 7.053683427304987e-06,
+      "log_likelihood_increment": -11.174266277892269,
+      "risk_score": 0.08000592509407888,
+      "anomaly_score": 11.174266277892269,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-15",
+      "regime": "normal",
+      "normal_probability": 0.9999935941404601,
+      "panic_probability": 6.40585953949727e-06,
+      "log_likelihood_increment": -11.429092576616922,
+      "risk_score": 0.08000538092201315,
+      "anomaly_score": 11.429092576616922,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-16",
+      "regime": "normal",
+      "normal_probability": 0.9999755380146634,
+      "panic_probability": 2.446198533681827e-05,
+      "log_likelihood_increment": -12.136842937998171,
+      "risk_score": 0.08002054806768294,
+      "anomaly_score": 12.136842937998171,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-17",
+      "regime": "normal",
+      "normal_probability": 0.9996512421587475,
+      "panic_probability": 0.00034875784125311366,
+      "log_likelihood_increment": -14.223016282119394,
+      "risk_score": 0.08029295658665266,
+      "anomaly_score": 14.223016282119394,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-20",
+      "regime": "normal",
+      "normal_probability": 0.9999813182622469,
+      "panic_probability": 1.8681737753103467e-05,
+      "log_likelihood_increment": -11.484196094268786,
+      "risk_score": 0.0800156926597126,
+      "anomaly_score": 11.484196094268786,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-21",
+      "regime": "normal",
+      "normal_probability": 0.9999863705971784,
+      "panic_probability": 1.3629402821059513e-05,
+      "log_likelihood_increment": -12.009560025575842,
+      "risk_score": 0.08001144869836965,
+      "anomaly_score": 12.009560025575842,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-22",
+      "regime": "normal",
+      "normal_probability": 0.9999905133306993,
+      "panic_probability": 9.486669300056243e-06,
+      "log_likelihood_increment": -11.273714405215173,
+      "risk_score": 0.080007968802212,
+      "anomaly_score": 11.273714405215173,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-23",
+      "regime": "normal",
+      "normal_probability": 0.999000993669295,
+      "panic_probability": 0.0009990063307043719,
+      "log_likelihood_increment": -15.064327776963044,
+      "risk_score": 0.08083916531779162,
+      "anomaly_score": 15.064327776963044,
+      "raw_label": null
+    },
+    {
+      "date": "2026-07-24",
+      "regime": "normal",
+      "normal_probability": 0.9999780828749312,
+      "panic_probability": 2.1917125068724746e-05,
+      "log_likelihood_increment": -11.49599245749514,
+      "risk_score": 0.08001841038505772,
+      "anomaly_score": 11.49599245749514,
+      "raw_label": null
+    }
+  ],
+  "regime_specs": [
+    {
+      "name": "normal",
+      "means": [
+        0.22574882903455384,
+        11.102086370186585,
+        12.510480887793635,
+        16.577052483598877,
+        -0.25052014995313965,
+        1.0518967457147081
+      ],
+      "variances": [
+        0.5590145868666069,
+        41.23732384106015,
+        33.370362413070836,
+        18.899751786273715,
+        1.6114821015628469,
+        2.1317123547412424
+      ],
+      "risk_score": 0.08,
+      "description": "normal regime calibrated from 2134 SPY/VIX observations."
+    },
+    {
+      "name": "panic",
+      "means": [
+        -0.9520257873858488,
+        30.35728799799642,
+        28.38854041144825,
+        29.99419098143236,
+        1.433607427055703,
+        6.735768357981015
+      ],
+      "variances": [
+        4.335021202828084,
+        422.37286875021425,
+        324.9494662598788,
+        95.99067813364185,
+        14.485006632710652,
+        22.455408676043294
+      ],
+      "risk_score": 0.92,
+      "description": "panic regime calibrated from 377 SPY/VIX observations."
+    }
+  ]
+}

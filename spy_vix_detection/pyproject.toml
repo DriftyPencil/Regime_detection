@@ -1,0 +1,14 @@
+[project]
+name = "spy-vix-regime-detection"
+version = "0.1.0"
+description = "SPY and VIX/options market-regime detection workspace."
+requires-python = ">=3.11"
+readme = "README.md"
+authors = [{ name = "Regime Detection" }]
+dependencies = []
+
+[project.scripts]
+spy-vix-detect = "spy_vix_detection.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
