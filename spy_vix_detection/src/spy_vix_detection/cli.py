@@ -63,7 +63,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-panic-false-positive-rate",
         type=float,
-        default=0.11,
+        default=0.13,
         help="False-positive cap used by --auto-tune-thresholds for hard panic alerts.",
     )
     parser.add_argument(

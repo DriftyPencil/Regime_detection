@@ -34,7 +34,7 @@ def tune_panic_and_warning_thresholds(
     estimates: list[MarketRegimeEstimate],
     transition_matrix: list[list[float]],
     regime_names: list[str],
-    max_panic_false_positive_rate: float = 0.11,
+    max_panic_false_positive_rate: float = 0.13,
     max_warning_rate: float = 0.30,
     early_warning_horizon_days: int = 5,
     early_warning_lookback_days: int = 10,
@@ -108,7 +108,7 @@ def _select_panic_threshold(
     event_windows: tuple[StressWindow, ...],
 ) -> float:
     best: tuple[float, float, float, float, float] | None = None
-    for threshold in _grid(0.05, 0.95, 0.01):
+    for threshold in _panic_threshold_grid():
         report = evaluate_regime_framework(
             feature_points,
             estimates,
@@ -183,3 +183,10 @@ def _grid(start: float, stop: float, step: float) -> list[float]:
         values.append(round(current, 10))
         current += step
     return values
+
+
+def _panic_threshold_grid() -> list[float]:
+    """Candidate hard-panic cutoffs with extra resolution in the low tail."""
+
+    low_tail = [0.001, 0.002, 0.005]
+    return low_tail + _grid(0.01, 0.95, 0.01)

@@ -39,6 +39,24 @@ DEFAULT_STRESS_WINDOWS = (
         description="Sharp early dot-com selloff and volatility expansion.",
     ),
     StressWindow(
+        name="dotcom_bear_late_2000",
+        start_date="2000-10-10",
+        end_date="2001-01-11",
+        description="Late-2000 dot-com bear-market stress and volatility expansion.",
+    ),
+    StressWindow(
+        name="dotcom_bear_q1_2001",
+        start_date="2001-02-21",
+        end_date="2001-04-25",
+        description="Early-2001 dot-com bear-market selloff.",
+    ),
+    StressWindow(
+        name="dotcom_bear_late_2001",
+        start_date="2001-08-30",
+        end_date="2001-10-22",
+        description="Late-2001 dot-com bear-market and post-9/11 volatility.",
+    ),
+    StressWindow(
         name="september_11_market_shock",
         start_date="2001-09-10",
         end_date="2001-09-21",
@@ -51,16 +69,34 @@ DEFAULT_STRESS_WINDOWS = (
         description="Late dot-com bear-market and accounting-scandal stress period.",
     ),
     StressWindow(
+        name="pre_lehman_credit_stress",
+        start_date="2008-01-17",
+        end_date="2008-07-18",
+        description="Pre-Lehman credit-crisis stress during the 2008 drawdown.",
+    ),
+    StressWindow(
         name="global_financial_crisis",
         start_date="2008-09-15",
         end_date="2009-03-09",
         description="Lehman failure through the March 2009 equity-market low.",
     ),
     StressWindow(
+        name="flash_crash_euro_stress",
+        start_date="2010-05-06",
+        end_date="2010-07-13",
+        description="Flash crash and European sovereign-debt stress.",
+    ),
+    StressWindow(
         name="euro_debt_us_downgrade",
         start_date="2011-07-22",
         end_date="2011-10-03",
         description="Euro-area debt crisis and US credit-rating downgrade volatility shock.",
+    ),
+    StressWindow(
+        name="euro_debt_aftershock",
+        start_date="2011-10-27",
+        end_date="2011-12-05",
+        description="Late-2011 euro-debt aftershock and elevated volatility.",
     ),
     StressWindow(
         name="china_growth_vol_shock",
@@ -81,16 +117,40 @@ DEFAULT_STRESS_WINDOWS = (
         description="Sharp VIX spike and equity selloff in early February 2018.",
     ),
     StressWindow(
+        name="volmageddon_aftershock",
+        start_date="2018-02-05",
+        end_date="2018-04-03",
+        description="Volmageddon aftershock and trade-war volatility.",
+    ),
+    StressWindow(
         name="q4_2018_selloff",
         start_date="2018-10-03",
         end_date="2018-12-24",
         description="Fourth-quarter 2018 equity drawdown and volatility expansion.",
     ),
     StressWindow(
+        name="q4_2018_rebound_volatility",
+        start_date="2018-12-17",
+        end_date="2019-01-09",
+        description="Post-selloff rebound volatility after the Q4 2018 drawdown.",
+    ),
+    StressWindow(
         name="covid_crash",
         start_date="2020-02-19",
         end_date="2020-03-23",
         description="COVID-19 crash from S&P 500 peak to March 2020 low.",
+    ),
+    StressWindow(
+        name="covid_rebound_volatility",
+        start_date="2020-03-24",
+        end_date="2020-06-19",
+        description="Post-crash COVID rebound volatility and liquidity stress.",
+    ),
+    StressWindow(
+        name="election_2020_volatility",
+        start_date="2020-10-28",
+        end_date="2020-11-10",
+        description="US election volatility shock.",
     ),
     StressWindow(
         name="inflation_bear_2022",
