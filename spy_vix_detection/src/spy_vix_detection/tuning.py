@@ -186,7 +186,8 @@ def _grid(start: float, stop: float, step: float) -> list[float]:
 
 
 def _panic_threshold_grid() -> list[float]:
-    """Candidate hard-panic cutoffs with extra resolution in the low tail."""
+    """Candidate hard-panic cutoffs with extra resolution in the tails."""
 
     low_tail = [0.001, 0.002, 0.005]
-    return low_tail + _grid(0.01, 0.95, 0.01)
+    high_tail = [0.97, 0.98, 0.99, 0.995, 0.999, 0.9999, 0.99999, 0.999999]
+    return low_tail + _grid(0.01, 0.95, 0.01) + high_tail

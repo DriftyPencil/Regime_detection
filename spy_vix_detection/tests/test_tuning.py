@@ -6,7 +6,7 @@ from spy_vix_detection.data import MarketPoint
 from spy_vix_detection.features import build_feature_points
 from spy_vix_detection.framework import StressWindow
 from spy_vix_detection.models import MarketRegimeEstimate
-from spy_vix_detection.tuning import tune_panic_and_warning_thresholds
+from spy_vix_detection.tuning import _panic_threshold_grid, tune_panic_and_warning_thresholds
 
 
 class ThresholdTuningTests(unittest.TestCase):
@@ -88,6 +88,13 @@ class ThresholdTuningTests(unittest.TestCase):
 
         self.assertLess(result.panic_probability_threshold, 0.05)
         self.assertAlmostEqual(result.known_event_panic_recall or 0.0, 1.0)
+
+    def test_threshold_grid_includes_high_confidence_tail(self) -> None:
+        grid = _panic_threshold_grid()
+
+        self.assertIn(0.9999, grid)
+        self.assertIn(0.99999, grid)
+        self.assertIn(0.999999, grid)
 
 
 def _estimate(step: int, panic_probability: float) -> MarketRegimeEstimate:

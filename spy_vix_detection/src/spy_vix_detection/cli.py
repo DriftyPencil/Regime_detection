@@ -22,7 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--download-real-data",
         action="store_true",
-        help="Download real S&P 500 closes and VIX closes from FRED before running.",
+        help="Download real daily SPY/SPX and VIX closes before running.",
     )
     parser.add_argument(
         "--real-data-output",
@@ -37,6 +37,21 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("auto", "yahoo", "fred"),
         default="auto",
         help="Market data provider for --download-real-data. auto tries Yahoo first, then FRED.",
+    )
+    parser.add_argument(
+        "--include-cboe-options-data",
+        action="store_true",
+        help="Add Cboe VIX term-structure closes and put/call ratios to downloaded market data.",
+    )
+    parser.add_argument(
+        "--backfill-cboe-daily-put-call",
+        action="store_true",
+        help="Slow path: backfill post-2019 Cboe put/call ratios from dated daily market-stat pages.",
+    )
+    parser.add_argument(
+        "--include-fred-macro-data",
+        action="store_true",
+        help="Add FRED Treasury-spread, financial-conditions, oil, dollar, and credit-spread data.",
     )
     parser.add_argument("--date-column", default="date", help="Date column in --csv.")
     parser.add_argument("--price-column", default="spy_close", help="SPY/SPX close column in --csv.")
@@ -125,6 +140,9 @@ def main(argv: list[str] | None = None) -> int:
                 start_date=args.start_date,
                 end_date=args.end_date,
                 provider=args.data_provider,
+                include_cboe_options_data=args.include_cboe_options_data,
+                backfill_daily_put_call=args.backfill_cboe_daily_put_call,
+                include_fred_macro_data=args.include_fred_macro_data,
             )
         except ValueError as exc:
             raise SystemExit(str(exc)) from exc
@@ -271,6 +289,8 @@ def _format_summary(output: dict[str, object]) -> str:
                 f"VIX source: {download['vix_source']}",
             ]
         )
+        extra_sources = download.get("extra_sources") or ()
+        lines.extend(f"Extra source: {source}" for source in extra_sources)
     lines.extend(
         [
             "",
@@ -287,9 +307,9 @@ def _format_summary(output: dict[str, object]) -> str:
                 "",
                 "Threshold Tuning",
                 f"  objective: {threshold_tuning['objective']}",
-                f"  panic_threshold: {threshold_tuning['panic_probability_threshold']:.2f}",
-                f"  warning_threshold: {threshold_tuning['warning_probability_threshold']:.2f}",
-                f"  stress_warning_quantile: {threshold_tuning['stress_warning_quantile']:.2f}",
+                f"  panic_threshold: {_format_threshold(threshold_tuning['panic_probability_threshold'])}",
+                f"  warning_threshold: {_format_threshold(threshold_tuning['warning_probability_threshold'])}",
+                f"  stress_warning_quantile: {_format_threshold(threshold_tuning['stress_warning_quantile'])}",
                 f"  tuned_recall: {_format_optional_ratio(threshold_tuning['known_event_panic_recall'])}",
                 "  tuned_false_positive_rate: "
                 f"{_format_optional_ratio(threshold_tuning['outside_event_false_positive_rate'])}",
@@ -310,9 +330,9 @@ def _format_summary(output: dict[str, object]) -> str:
             f"  regime_counts: {_format_counts(report['regime_counts'])}",
             "",
             "Evaluation Framework",
-            f"  panic_threshold: {framework['panic_probability_threshold']:.2f}",
-            f"  warning_threshold: {framework['warning_probability_threshold']:.2f}",
-            f"  stress_warning_quantile: {framework['stress_warning_quantile']:.2f}",
+            f"  panic_threshold: {_format_threshold(framework['panic_probability_threshold'])}",
+            f"  warning_threshold: {_format_threshold(framework['warning_probability_threshold'])}",
+            f"  stress_warning_quantile: {_format_threshold(framework['stress_warning_quantile'])}",
             f"  early_warning_horizon_days: {framework['early_warning_horizon_days']}",
             f"  known_event_days: {framework['known_event_days']}",
             f"  known_event_panic_recall: {_format_optional_ratio(framework['known_event_panic_recall'])}",
@@ -364,6 +384,12 @@ def _format_optional_float(value: float | None) -> str:
     if value is None:
         return "n/a"
     return f"{value:.3f}"
+
+
+def _format_threshold(value: float) -> str:
+    if value < 0.05 or value > 0.95:
+        return f"{value:.6f}".rstrip("0").rstrip(".")
+    return f"{value:.2f}"
 
 
 def _download_result_as_dict(download_result: object | None) -> dict[str, object] | None:
